@@ -1,0 +1,30 @@
+Toolbox: sndfile_toolbox
+
+Title: sndfile Toolbox 
+
+Summary: read & write sound files
+
+Version: 0.1
+
+Author: Allan CORNET <allan.cornet@scilab.org>
+
+Maintainer: Allan CORNET <allan.cornet@scilab.org>
+ 
+
+Category: 
+
+Entity: Digiteo
+
+WebSite: http://www.scilab.org
+
+License: CeCILL
+
+ScilabVersion: >= 5.2
+
+Depends: 
+
+Date: 2009-09-30
+
+Description: read & write sound files
+ 
+ 

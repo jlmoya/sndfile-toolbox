@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  * Copyright (C) DIGITEO - Allan CORNET
+ -->
+<refentry version="5.0-subset Scilab" xml:id="sfwrite" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>$LastChangedDate: 2008-03-26 09:50:39 +0100 (mer., 26 mars 2008)
+    $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>sfwrite</refname>
+
+    <refpurpose>write a sound file from scilab</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>Calling Sequence</title>
+
+    <synopsis>sfwrite(filename,data,samplerate,fmt)</synopsis>
+  </refsynopsisdiv>
+  
+  <refsection>
+    <title>Parameters</title>
+
+    <variablelist>
+      <varlistentry>
+        <term>filename</term>
+
+        <listitem>
+          <para>a string. The path of the wav file to be loaded</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>data</term>
+
+        <listitem>
+          <para>a matrix one colum for each channel (normalized output [-1,+1])</para>
+        </listitem>
+      </varlistentry>
+
+			<varlistentry>
+        <term>samplerate</term>
+
+        <listitem>
+          <para>sample rate:  22050,44100, etc</para>
+        </listitem>
+      </varlistentry>
+
+			<varlistentry>
+        <term>fmt</term>
+
+        <listitem>
+          <para>a string :format of file. example "wav-int16"</para>
+        </listitem>
+      </varlistentry>
+     
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>write a sound file from scilab</para>
+    <para>default supported format are:</para>
+    <para>AIFF (Apple/SGI 16 bit PCM) --> "aiff-int16"</para>
+    <para>AIFF (Apple/SGI 32 bit float) --> "aiff-int32"</para>
+    <para>AIFF (Apple/SGI 8 bit PCM) --> "aiff-int8"</para>
+    <para>AU (Sun/Next 16 bit PCM) --> " au-int16"</para>
+    <para>AU (Sun/Next 8-bit u-law) --> "au-ulaw"</para>
+    <para>CAF (Apple 16 bit PCM) --> "caf-int16"</para>
+    <para>FLAC 16 bit --> "flac-int16"</para>
+    <para>OKI Dialogic VOX ADPCM --> "wav-vox_adpcm"</para>
+    <para>Ogg Vorbis (Xiph Foundation) --> "ogg-vorbis"</para>
+    <para>WAV (Microsoft 16 bit PCM)  --> "wav-int16"</para>
+    <para>WAV (Microsoft 32 bit float)  --> "wav-int32"</para>
+    <para>WAV (Microsoft 4 bit IMA ADPCM)  --> "wav-ima_adpcm"</para>
+    <para>WAV (Microsoft 4 bit MS ADPCM)  --> "wav-ms_adpcm"</para>
+    <para>WAV (Microsoft 8 bit PCM)  --> "wav-int8"</para>
+
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
+
+    <programlisting role="example">sfwrite(filename,data,44100,'wav-int16')</programlisting>
+  </refsection>
+  
+  <refsection>
+    <title>See Also</title>
+    <simplelist type="inline">
+      <member><link linkend="sfread">sfread</link></member>
+      <member><link linkend="sfsupportedformat">sfsupportedformat</link></member>
+    </simplelist>
+  </refsection>
+
+
+  <refsection>
+    <title>Authors</title>
+
+    <simplelist type="vert">
+      <member>Allan CORNET</member>
+    </simplelist>
+  </refsection>
+</refentry>

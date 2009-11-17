@@ -1,0 +1,8 @@
+changelog of the sndfile_toolbox
+
+
+sndfile_toolbox (0.1)
+    * first version 
+    
+ -- Author <allan.cornet@scilab.org>  09/30/09
+
