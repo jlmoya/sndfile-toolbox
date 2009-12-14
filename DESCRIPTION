@@ -2,9 +2,9 @@ Toolbox: sndfile_toolbox
 
 Title: sndfile Toolbox 
 
-Summary: read & write sound files
+Summary: read & write sound files 
 
-Version: 0.1
+Version: 0.2
 
 Author: Allan CORNET <allan.cornet@scilab.org>
 
@@ -23,7 +23,7 @@ ScilabVersion: >= 5.2
 
 Depends: 
 
-Date: 2009-09-30
+Date: 2009-12-14
 
 Description: read & write sound files
  
