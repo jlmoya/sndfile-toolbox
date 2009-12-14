@@ -18,7 +18,17 @@ functions_table = [
 	"sfsupportedformat","sci_sfsupportedformat"];
 
 functions_files = ["sci_sfversion.c","sci_sfread.c","sci_sfwrite.c","sci_sfsupportedformat.c"];
+
 dynlibname      = "../../thirdparty/lib/libsndfile-1";
+if fileinfo( get_absolute_file_path("builder_gateway_c.sce") + dynlibname ) == [] then
+  if MSDOS then
+    if win64() then 
+      dynlibname      = "../../thirdparty/win64/libsndfile-1";
+    else
+      dynlibname      = "../../thirdparty/win32/libsndfile-1";
+    end
+  end
+end
 
 tbx_build_gateway("sndfile_c", functions_table, functions_files, ..
                   get_absolute_file_path("builder_gateway_c.sce"), ..

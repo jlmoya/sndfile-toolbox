@@ -1,5 +1,7 @@
 changelog of the sndfile_toolbox
 
+sndfile_toolbox (0.2) (12/14/09)
+    * add some demos (read, write sound files)
 
 sndfile_toolbox (0.1)
     * first version 

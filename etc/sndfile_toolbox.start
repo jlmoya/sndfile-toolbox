@@ -27,6 +27,14 @@ if or(getscilabmode() == ["NW";"STD"]) then
 end
 
 mprintf("\n");
-
+// Load demos
+// =============================================================================
+if or(getscilabmode() == ["NW";"STD"]) then
+	mprintf("\tLoad demos\n");
+	pathdemos = pathconvert(root_tlbx+"/demos/sndfile_toolbox.dem.gateway.sce",%F,%T);
+	add_demo("sndfile Toolbox",pathdemos);
+	clear pathdemos add_demo;
+end
+// =============================================================================
 clear root_tlbx;
 clear etc_tlbx;
