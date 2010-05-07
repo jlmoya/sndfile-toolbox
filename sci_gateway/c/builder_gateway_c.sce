@@ -2,7 +2,7 @@
 // Copyright DIGITEO 2009 - Allan CORNET
 // ====================================================================
 
-if MSDOS then
+if getos() == 'Windows' then
   // to manage long pathname
   includes_src_c = "-I""" + get_absolute_file_path("builder_gateway_c.sce") + "../../thirdparty/include""";
 else
@@ -17,11 +17,14 @@ functions_table = [
 	"sfwrite"          ,"sci_sfwrite";
 	"sfsupportedformat","sci_sfsupportedformat"];
 
-functions_files = ["sci_sfversion.c","sci_sfread.c","sci_sfwrite.c","sci_sfsupportedformat.c"];
+functions_files = ["sci_sfversion.c", ..
+                   "sci_sfread.c", ..
+                   "sci_sfwrite.c", ..
+                   "sci_sfsupportedformat.c"];
 
 dynlibname      = "../../thirdparty/lib/libsndfile-1";
 if fileinfo( get_absolute_file_path("builder_gateway_c.sce") + dynlibname ) == [] then
-  if MSDOS then
+  if getos() == 'Windows' then
     if win64() then 
       dynlibname      = "../../thirdparty/win64/libsndfile-1";
     else

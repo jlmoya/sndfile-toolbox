@@ -1,19 +1,19 @@
 // ====================================================================
-// Copyright INRIA 2008
+// Copyright DIGITEO - 2010
 // Allan CORNET
 // This file is released into the public domain
 // ====================================================================
 lines(0);
 w_demopath = get_absolute_file_path("write_snd_file.dem.sce");
 if fileinfo(w_demopath + '/wav_16.wav') <> [] then
-  printf("[data, samplerate, fmt] = sfread(''" + w_demopath + "'' + ''wav_16.wav'');\n");
+  printf("[data, samplerate, fmt] = sfread(''" + strsubst(w_demopath,'\','/') + "'' + ''wav_16.wav'');\n");
   [data, samplerate, fmt] = sfread(w_demopath + 'wav_16.wav');
   printf("sample rate : %d\n", samplerate);
   printf("format : %s\n", fmt);
   
   printf("\nsave file in TMPDIR with same format.\n");
   sfwrite(TMPDIR + '/wav_16.wav', data, samplerate, fmt);
-  printf("sfwrite(""" + TMPDIR + """+ ''/wav_16.wav'' + ,data,samplerate,fmt);\n");
+  printf("sfwrite(""" + strsubst(TMPDIR,'\','/') + """+ ''/wav_16.wav'' + ,data,samplerate,fmt);\n");
   
   fmts = [ "aiff-int16",    "aiff";
            "aiff-int32",    "aiff";

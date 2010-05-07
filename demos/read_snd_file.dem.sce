@@ -6,7 +6,7 @@
 lines(0);
 r_demopath = get_absolute_file_path("read_snd_file.dem.sce");
 if fileinfo(r_demopath + '/wav_16.wav') <> [] then
-  disp("[data, samplerate, fmt] = sfread(''" + r_demopath + "'' + ''wav_16.wav'');");
+  disp("[data, samplerate, fmt] = sfread(''" + strsubst(r_demopath,'\','/') + "'' + ''wav_16.wav'');");
   [data, samplerate, fmt] = sfread(r_demopath + 'wav_16.wav');
   printf("sample rate : %d\n", samplerate);
   printf("format : %s\n", fmt);

@@ -2,3 +2,4 @@ sfread - read a sound file
 sfwrite - write a sound file
 sfversion - get soundfile library version
 sfsupportedformat - get simple supported format
+sfgettlbxpath - get soundfile toolbox path

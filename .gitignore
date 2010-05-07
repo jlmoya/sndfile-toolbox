@@ -17,3 +17,4 @@ sci_gateway/c/sndfile_c.c
 sci_gateway/c/sndfile_c.def
 sci_gateway/cleaner_gateway.sce
 sci_gateway/loader_gateway.sce
+sci_gateway/c/Debug/

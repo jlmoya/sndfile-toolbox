@@ -1,5 +1,5 @@
 // ====================================================================
-// Allan CORNET - DIGITEO - 2009
+// Allan CORNET - DIGITEO - 2010
 // ====================================================================
 
 mprintf("Start Sndfile Toolbox\n");
@@ -8,25 +8,38 @@ etc_tlbx  = get_absolute_file_path("sndfile_toolbox.start");
 etc_tlbx  = getshortpathname(etc_tlbx);
 root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
+if isdef("sndfilelib") then
+	warning("Sndfile Toolbox library is already loaded.");
+	clear root_tlbx;
+	clear etc_tlbx;
+	return;
+end
+
+//Load functions library
+// =============================================================================
+mprintf("\tLoad macros\n");
+pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
+sndfilelib = lib(pathmacros);
+clear pathmacros;
 // =============================================================================
 mprintf("\tLoad gateways\n");
+verbose_mode = ilib_verbose();
 ilib_verbose(0);
 exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
+ilib_verbose(verbose_mode);
+clear verbose_mode;
 
 // Load and add help chapter
 // =============================================================================
-
 if or(getscilabmode() == ["NW";"STD"]) then
 	mprintf("\tLoad help\n");
 	path_addchapter = pathconvert(root_tlbx+"/jar");
 	if ( isdir(path_addchapter) <> [] ) then
 		add_help_chapter("Sndfile Toolbox", path_addchapter, %F);
-	clear add_help_chapter;
-	clear path_addchapter;
+		clear add_help_chapter;
+		clear path_addchapter;
 	end
 end
-
-mprintf("\n");
 // Load demos
 // =============================================================================
 if or(getscilabmode() == ["NW";"STD"]) then
@@ -38,3 +51,5 @@ end
 // =============================================================================
 clear root_tlbx;
 clear etc_tlbx;
+// =============================================================================
+

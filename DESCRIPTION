@@ -4,7 +4,7 @@ Title: sndfile Toolbox
 
 Summary: read & write sound files 
 
-Version: 0.2
+Version: 0.3
 
 Author: Allan CORNET <allan.cornet@scilab.org>
 
@@ -19,11 +19,11 @@ WebSite: http://www.scilab.org
 
 License: CeCILL
 
-ScilabVersion: >= 5.2
+ScilabVersion: >= 5.3
 
 Depends: 
 
-Date: 2009-12-14
+Date: 2010-05-09
 
 Description: read & write sound files
  

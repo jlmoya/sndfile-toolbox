@@ -23,116 +23,116 @@ static int strtofmt(char *fmt);
 int sci_sfwrite(char *fname)
 {
 	SciErr strErr;
-	
+
 	int *piAddressVarOne = NULL;
 	int m1 = 0, n1 = 0;
 	char *pStVarOne = NULL;
 	int lenStVarOne = 0;
 	int iType1 = 0;
-	
+
 	int *piAddressVarTwo = NULL;
 	int m2 = 0, n2 = 0;
 	int rows = 0, cols = 0;
 	double *pdVarTwo = NULL;
 	int iType2 = 0;
-	
+
 	char *fmt = strdup(DEFAULT_FORMAT);
-	
+
 	double samplerate = DEFAULT_SAMPLERATE;
-	
+
 	SNDFILE * file = NULL;
 	SF_INFO sfinfo ;
-	
+
 	CheckLhs(1,1); 
 	CheckRhs(2,4); 
-	
+
 	if (Rhs > 3)
 	{
-			int *piAddressVarFour = NULL;
-			int m4 = 0, n4 = 0;
-			char *pStVarFour = NULL;
-			int lenStVarFour = 0;
-			int iType4 = 0;
-			
-			strErr = getVarAddressFromPosition(pvApiCtx, 4, &piAddressVarFour);
+		int *piAddressVarFour = NULL;
+		int m4 = 0, n4 = 0;
+		char *pStVarFour = NULL;
+		int lenStVarFour = 0;
+		int iType4 = 0;
+
+		strErr = getVarAddressFromPosition(pvApiCtx, 4, &piAddressVarFour);
+		if(strErr.iErr)
+		{
+			printError(&strErr, 0);
+			return 0;
+		}	
+
+		strErr = getVarType(pvApiCtx, piAddressVarFour, &iType4);
+		if ( iType4 != sci_strings )
+		{
+			Scierror(999,_("%s: Wrong type for input argument #%d: A string expected.\n"),fname,4);
+			return 0;
+		}
+
+		strErr = getMatrixOfString(pvApiCtx, piAddressVarFour,&m4, &n4, &lenStVarFour, NULL);
+		if(strErr.iErr)
+		{
+			printError(&strErr, 0);
+			return 0;
+		}
+
+		if ( (m4 != n4) && (n4 != 1) ) 
+		{
+			Scierror(999,_("%s: Wrong size for input argument #%d: A string expected.\n"),fname,4);
+			return 0;
+		}
+
+		pStVarFour = (char*)malloc(sizeof(char)*(lenStVarFour + 1));
+		if (pStVarFour)
+		{
+			strErr = getMatrixOfString(pvApiCtx, piAddressVarFour, &m4, &n4, &lenStVarFour, &pStVarFour);
 			if(strErr.iErr)
 			{
 				printError(&strErr, 0);
 				return 0;
-			}	
-			
-			strErr = getVarType(pvApiCtx, piAddressVarFour, &iType4);
-			if ( iType4 != sci_strings )
-			{
-				Scierror(999,_("%s: Wrong type for input argument #%d: A string expected.\n"),fname,4);
-				return 0;
 			}
-
-			strErr = getMatrixOfString(pvApiCtx, piAddressVarFour,&m4, &n4, &lenStVarFour, &pStVarFour);
-			if(strErr.iErr)
-			{
-				printError(&strErr, 0);
-				return 0;
-			}
-			
-			if ( (m4 != n4) && (n4 != 1) ) 
-			{
-				Scierror(999,_("%s: Wrong size for input argument #%d: A string expected.\n"),fname,4);
-				return 0;
-			}
-
-			pStVarFour = (char*)malloc(sizeof(char)*(lenStVarFour + 1));
-			if (pStVarFour)
-			{
-				strErr = getMatrixOfString(pvApiCtx, piAddressVarFour, &m4, &n4, &lenStVarFour, &pStVarFour);
-				if(strErr.iErr)
-				{
-					printError(&strErr, 0);
-					return 0;
-				}
-				if (fmt) {free(fmt); fmt = NULL;}
-				fmt = pStVarFour;
-			}
-			else
-			{
-				Scierror(999,_("%s: No more memory.\n"),fname);
-				return 0;
-			}
+			if (fmt) {free(fmt); fmt = NULL;}
+			fmt = pStVarFour;
+		}
+		else
+		{
+			Scierror(999,_("%s: No more memory.\n"),fname);
+			return 0;
+		}
 	}
-	
+
 	if (Rhs > 2)
 	{
-			int *piAddressVarThree = NULL;
-			int m3 = 0, n3 = 0;
-			double *pdVarThree = NULL;
-			int iType3 = 0;
-			
-			strErr = getVarAddressFromPosition(pvApiCtx, 3, &piAddressVarThree);
-			if(strErr.iErr)
-			{
-				printError(&strErr, 0);
-				return 0;
-			}
-			
-			strErr = getVarType(pvApiCtx, piAddressVarThree, &iType3);
-			if ( iType3 != sci_matrix )
-			{
-				Scierror(999,_("%s: Wrong type for input argument #%d: A scalar expected.\n"),fname,3);
-				return 0;
-			}
-			
-			strErr = getMatrixOfDouble(pvApiCtx, piAddressVarThree,&m2,&n2,&pdVarThree);
-			if(strErr.iErr)
-			{
-				printError(&strErr, 0);
-				return 0;
-			}	
-			if ( (m3 != n3) && (n3 != 1) ) 
-			{
-				Scierror(999,_("%s: Wrong size for input argument #%d: A scalar expected.\n"),fname,3);
-				return 0;
-			}
-			samplerate = pdVarThree[0];
+		int *piAddressVarThree = NULL;
+		int m3 = 0, n3 = 0;
+		double *pdVarThree = NULL;
+		int iType3 = 0;
+
+		strErr = getVarAddressFromPosition(pvApiCtx, 3, &piAddressVarThree);
+		if(strErr.iErr)
+		{
+			printError(&strErr, 0);
+			return 0;
+		}
+
+		strErr = getVarType(pvApiCtx, piAddressVarThree, &iType3);
+		if ( iType3 != sci_matrix )
+		{
+			Scierror(999,_("%s: Wrong type for input argument #%d: A scalar expected.\n"),fname,3);
+			return 0;
+		}
+
+		strErr = getMatrixOfDouble(pvApiCtx, piAddressVarThree,&m2,&n2,&pdVarThree);
+		if(strErr.iErr)
+		{
+			printError(&strErr, 0);
+			return 0;
+		}	
+		if ( (m3 != n3) && (n3 != 1) ) 
+		{
+			Scierror(999,_("%s: Wrong size for input argument #%d: A scalar expected.\n"),fname,3);
+			return 0;
+		}
+		samplerate = pdVarThree[0];
 	}
 
 	strErr = getVarAddressFromPosition(pvApiCtx, 2, &piAddressVarTwo);
@@ -141,7 +141,7 @@ int sci_sfwrite(char *fname)
 		printError(&strErr, 0);
 		return 0;
 	}	
-	
+
 	strErr = getVarType(pvApiCtx, piAddressVarTwo, &iType2);
 	if(strErr.iErr)
 	{
@@ -154,7 +154,7 @@ int sci_sfwrite(char *fname)
 		Scierror(999,_("%s: Wrong type for input argument #%d: A scalar expected.\n"),fname,2);
 		return 0;
 	}
-	
+
 	strErr = getMatrixOfDouble(pvApiCtx, piAddressVarTwo,&m2,&n2,&pdVarTwo);
 	if(strErr.iErr)
 	{
@@ -162,27 +162,20 @@ int sci_sfwrite(char *fname)
 		return 0;
 	}	
 
-	if ( (m2 != n2) && (n2 != 1) ) 
-	{
-		if (pStVarOne) {free(pStVarOne); pStVarOne = NULL;}
-		Scierror(999,_("%s: Wrong size for input argument #%d: A scalar expected.\n"),fname,2);
-		return 0;
-	}
-
 	strErr = getVarAddressFromPosition(pvApiCtx, 1, &piAddressVarOne);
 	if(strErr.iErr)
 	{
 		printError(&strErr, 0);
 		return 0;
 	}	
-	
+
 	strErr = getVarType(pvApiCtx, piAddressVarOne, &iType1);
 	if(strErr.iErr)
 	{
 		printError(&strErr, 0);
 		return 0;
 	}
-	
+
 	if ( iType1 != sci_strings )
 	{
 		Scierror(999,_("%s: Wrong type for input argument #%d: A string expected.\n"),fname,1);
@@ -216,9 +209,9 @@ int sci_sfwrite(char *fname)
 		Scierror(999,_("%s: No more memory.\n"),fname);
 		return 0;
 	}
-	
+
 	memset (&sfinfo, 0, sizeof (sfinfo));
-	
+
 	sfinfo.format = strtofmt(fmt);
 	if (sfinfo.format == 0)
 	{
@@ -234,33 +227,33 @@ int sci_sfwrite(char *fname)
 		Scierror(999,_("%s: Wrong value for input argument #%d: Bad sample rate : %d.\n"),fname,3,sfinfo.samplerate);
 		return 0;
 	}
-	
+
 	rows = m2;
 	cols = n2;
-	
+
 	if (cols > rows)
 	{
 		if (pStVarOne) { free(pStVarOne); pStVarOne = NULL;}
 		Scierror(999,_("%s: Wrong value for input argument #%d:\nAudio data should have one column per channel, but supplied data has %d rows and %d columns.\n"),fname,2,rows, cols);
 		return 0;
 	}
-	
+
 	sfinfo.channels = cols ;
 	if ((file = sf_open (pStVarOne, SFM_WRITE, &sfinfo)) == NULL)
 	{
 		Scierror(999,_("%s: Couldn't open file %s : %s"), fname, pStVarOne, sf_strerror (NULL));
 		if (pStVarOne) { free(pStVarOne); pStVarOne = NULL;}
 		return 0;
- 	}
- 	else
- 	{
- 		double *buffer = (double*)malloc(sizeof(double)* (BUFFER_FRAMES * sfinfo.channels));
- 		int writecount ;
+	}
+	else
+	{
+		double *buffer = (double*)malloc(sizeof(double)* (BUFFER_FRAMES * sfinfo.channels));
+		int writecount ;
 		long total = 0 ;
 		int l = 0;
-		
+
 		sf_command (file, SFC_SET_NORM_DOUBLE, NULL, SF_TRUE) ;
-		
+
 		do
 		{
 			int ch = 0;
@@ -283,15 +276,15 @@ int sci_sfwrite(char *fname)
 			total += writecount ;
 		} while (writecount > 0 && total < rows) ;
 
-    sf_close (file) ;
- 	}
-	
+		sf_close (file) ;
+	}
+
 	if (pStVarOne) { free(pStVarOne); pStVarOne = NULL;}
-	
-  LhsVar(1) = 0; 
-  C2F(putlhsvar)();
-  
-  return 0;
+
+	LhsVar(1) = 0; 
+	C2F(putlhsvar)();
+
+	return 0;
 }
 /* ==================================================================== */
 int strtofmtminor(char *minor)
@@ -366,7 +359,7 @@ int strtofmt(char *fmt)
 	{
 		char *majorstr = NULL;
 		char *minorstr = NULL;
-		
+
 		minorstr = strchr(fmt,'-');
 		if (minorstr)
 		{
@@ -383,10 +376,10 @@ int strtofmt(char *fmt)
 					free(majorstr);
 					majorstr = NULL;
 				}
-				
+
 				major = strtofmtmajor(majorstr);
 				minor = strtofmtminor(minorstr);
-				
+
 				if (minorstr) {free(minorstr); minorstr = NULL;}
 				if (majorstr) {free(majorstr); majorstr = NULL;}
 			}
