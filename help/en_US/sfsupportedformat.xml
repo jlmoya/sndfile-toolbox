@@ -25,12 +25,17 @@
     <title>Calling Sequence</title>
 
     <synopsis>r = sfsupportedformat()</synopsis>
+
+    <synopsis>[r,c] = sfsupportedformat()</synopsis>
   </refsynopsisdiv>
 
   <refsection>
     <title>Description</title>
 
-    <para>returns simple formats supported by sndfile library.</para>
+    <para>r: returns simple formats supported by sndfile library.</para>
+
+    <para>c: returns compressed names for formats supported by sndfile
+    library.</para>
   </refsection>
 
   <refsection>
@@ -40,6 +45,68 @@
 
     <programlisting role="example">
  ans  =
+ 
+!AIFF (Apple/SGI 16 bit PCM)      !
+!                                 !
+!AIFF (Apple/SGI 32 bit float)    !
+!                                 !
+!AIFF (Apple/SGI 8 bit PCM)       !
+!                                 !
+!AU (Sun/Next 16 bit PCM)         !
+!                                 !
+!AU (Sun/Next 8-bit u-law)        !
+!                                 !
+!CAF (Apple 16 bit PCM)           !
+!                                 !
+!FLAC 16 bit                      !
+!                                 !
+!OKI Dialogic VOX ADPCM           !
+!                                 !
+!Ogg Vorbis (Xiph Foundation)     !
+!                                 !
+!WAV (Microsoft 16 bit PCM)       !
+!                                 !
+!WAV (Microsoft 32 bit float)     !
+!                                 !
+!WAV (Microsoft 4 bit IMA ADPCM)  !
+!                                 !
+!WAV (Microsoft 4 bit MS ADPCM)   !
+!                                 !
+!WAV (Microsoft 8 bit PCM)        !</programlisting>
+
+    <programlisting role="example">[r, c] = sfsupportedformat()</programlisting>
+
+    <programlisting role="example">
+ c  =
+ 
+!aiff-int16     !
+!               !
+!aiff-float     !
+!               !
+!aiff-int8      !
+!               !
+!au-int16       !
+!               !
+!au-ulaw        !
+!               !
+!caf-int16      !
+!               !
+!flac-int16     !
+!               !
+!raw-vox_adpcm  !
+!               !
+!ogg-vorbis     !
+!               !
+!wav-int16      !
+!               !
+!wav-float      !
+!               !
+!wav-ima_adpcm  !
+!               !
+!wav-ms_adpcm   !
+!               !
+!wav-uint8      !
+ r  =
  
 !AIFF (Apple/SGI 16 bit PCM)      !
 !                                 !

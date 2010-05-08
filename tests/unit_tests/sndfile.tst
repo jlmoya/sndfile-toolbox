@@ -14,6 +14,27 @@ else
   end 
 end
 // ====================================================================
+filename_dst = pathconvert(TMPDIR + "/saved_flac_16.flac",%F);
+ref_samplerate = 44100;
+ref_fmt = 'flac-int16';
+ref_data = [(1:10) * 0.1 ; (1:10) * -0.001]';
+sfwrite(filename_dst, ref_data, ref_samplerate, ref_fmt);
+if ~isfile(filename_dst) then pause, end
+[data, samplerate, fmt] = sfread(filename_dst);
+if ~and(round(data * 100) == round(ref_data * 100)) then pause, end
+// ====================================================================
+filename_ref = pathconvert(sfgettlbxpath() + "demos/demo.ogg",%f);
+filename_dst = pathconvert(TMPDIR + "/demo.ogg",%F);
+
+[data, samplerate, fmt] = sfread(filename_ref);
+
+if size(data,'*') <> 713152 then pause,end
+if samplerate <> 44100 then pause,end
+if fmt <> 'ogg-vorbis' then pause,end
+
+sfwrite(filename_dst,data,samplerate,fmt);
+if ~isfile(filename_dst) then pause,end
+// ====================================================================
 filename_ref = pathconvert(sfgettlbxpath() + "tests/unit_tests/wav_16.wav",%f);
 filename_dst = pathconvert(TMPDIR + "/created_wav_16.wav",%F);
 

@@ -111,15 +111,15 @@ int sci_sfread(char *fname)
 
 			do
 			{	
-				int ch = 0;
+				int k = 0;
 				readcount = (int)sf_readf_double (file, buffer, BUFFER_FRAMES) ;
 
 				if (total + readcount > (int)sfinfo.frames) readcount = (int)sfinfo.frames - total ;
 
-				for (ch = 0 ; ch < sfinfo.channels ; ch++)
+				for (k = 0 ; k < readcount ; k++)
 				{
-					int k = 0;
-					for (k = 0 ; k < readcount ; k++)
+					int ch = 0;
+					for (ch = 0 ; ch < sfinfo.channels ; ch++)
 					{
 						output[count++] = (double)buffer [k * sfinfo.channels + ch] ;
 					}

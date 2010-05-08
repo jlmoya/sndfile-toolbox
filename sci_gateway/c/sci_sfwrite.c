@@ -256,16 +256,16 @@ int sci_sfwrite(char *fname)
 
 		do
 		{
-			int ch = 0;
 			int k = 0;
 			writecount = BUFFER_FRAMES ;
 
 			/* Make sure we don't read more frames than we allocated. */
 			if (total + writecount > rows) writecount = rows - total ;
 
-			for (ch = 0 ; ch < sfinfo.channels ; ch++)
+			for (k = 0 ; k < writecount ; k++)
 			{	
-				for (k = 0 ; k < writecount ; k++)
+				int ch = 0;
+				for (ch = 0 ; ch < sfinfo.channels ; ch++)
 				{
 					buffer [k * sfinfo.channels + ch] = pdVarTwo[l++] ;
 				}
