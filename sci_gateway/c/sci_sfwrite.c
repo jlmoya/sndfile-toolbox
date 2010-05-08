@@ -248,26 +248,35 @@ int sci_sfwrite(char *fname)
 	else
 	{
 		double *buffer = (double*)malloc(sizeof(double)* (BUFFER_FRAMES * sfinfo.channels));
-		int writecount ;
-		long total = 0 ;
+		int writecount = 0;
+		long total = 0;
 		int l = 0;
+
+		if (pStVarOne) { free(pStVarOne); pStVarOne = NULL;}
+
+		if (buffer == NULL)
+		{
+			Scierror(999,_("%s: No more memory.\n"),fname);
+			return 0;
+		}
 
 		sf_command (file, SFC_SET_NORM_DOUBLE, NULL, SF_TRUE) ;
 
+		l = 0;
 		do
 		{
-			int k = 0;
+			int ch = 0;
 			writecount = BUFFER_FRAMES ;
 
 			/* Make sure we don't read more frames than we allocated. */
 			if (total + writecount > rows) writecount = rows - total ;
 
-			for (k = 0 ; k < writecount ; k++)
+			for (ch = 0 ; ch < sfinfo.channels ; ch++)
 			{	
-				int ch = 0;
-				for (ch = 0 ; ch < sfinfo.channels ; ch++)
+				int k = 0;
+				for (k = 0 ; k < writecount ; k++)
 				{
-					buffer [k * sfinfo.channels + ch] = pdVarTwo[l++] ;
+					buffer[k * sfinfo.channels + ch] = pdVarTwo[l++] ;
 				}
 			}
 
@@ -276,10 +285,9 @@ int sci_sfwrite(char *fname)
 			total += writecount ;
 		} while (writecount > 0 && total < rows) ;
 
+		if (buffer) {free(buffer); buffer = NULL;}
 		sf_close (file) ;
 	}
-
-	if (pStVarOne) { free(pStVarOne); pStVarOne = NULL;}
 
 	LhsVar(1) = 0; 
 	C2F(putlhsvar)();

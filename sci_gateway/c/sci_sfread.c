@@ -83,10 +83,9 @@ int sci_sfread(char *fname)
 		{
 			int readcount  = 0;
 			sf_count_t total = 0 ;
-			int count = 0 ;
+			int n_out = (int)sfinfo.channels;
+			int m_out = (int)sfinfo.frames;
 
-			int m_out = (int)sfinfo.frames ;
-			int n_out = (int)sfinfo.channels ;
 			double *buffer = NULL;
 			double *output = NULL;
 
@@ -109,30 +108,30 @@ int sci_sfread(char *fname)
 				return 0;
 			}
 
-			do
-			{	
-				int k = 0;
-				readcount = (int)sf_readf_double (file, buffer, BUFFER_FRAMES) ;
+			do 
+			{
+				int ch = 0;
+				readcount = (int)sf_readf_double (file, buffer, BUFFER_FRAMES); 
+				if (total + readcount > (int)sfinfo.frames) readcount = (int)sfinfo.frames - total ; 
 
-				if (total + readcount > (int)sfinfo.frames) readcount = (int)sfinfo.frames - total ;
-
-				for (k = 0 ; k < readcount ; k++)
-				{
-					int ch = 0;
-					for (ch = 0 ; ch < sfinfo.channels ; ch++)
+				for (ch = 0 ; ch < sfinfo.channels ; ch++)
+				{	
+					int k = 0;
+					for (k = 0 ; k < readcount ; k++)
 					{
-						output[count++] = (double)buffer [k * sfinfo.channels + ch] ;
+						output[total + (ch * sfinfo.frames + k)] = buffer [k * sfinfo.channels + ch] ;
 					}
-				} 
-				total += readcount ;
-			} while (readcount > 0 && total < sfinfo.frames) ;
+				}
+				total += readcount ; 
+			} while (readcount > 0 && total < sfinfo.frames) ; 
+
+			free(buffer); buffer = NULL;
 
 			sf_close (file);
 
 			strErr = createMatrixOfDouble(pvApiCtx, Rhs + 1, m_out, n_out, output);
 			LhsVar(1) = Rhs + 1; 
-
-			free(buffer); buffer = NULL;
+			
 			free(output); output = NULL;
 
 			if (Lhs > 1)
