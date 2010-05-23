@@ -12,18 +12,22 @@ end
 WITHOUT_AUTO_PUTLHSVAR = %t;
 
 functions_table = [
-	"sfversion"        ,"sci_sfversion";
-	"sfread"           ,"sci_sfread";
-	"sfgetstring"      ,"sci_sfgetstring";
-	"sfsetstring"      ,"sci_sfsetstring";
-	"sfwrite"          ,"sci_sfwrite";
-	"sfsupportedformat","sci_sfsupportedformat"];
+	"sfversion"               ,"sci_sfversion";
+	"sfread"                  ,"sci_sfread";
+	"sfgetstring"             ,"sci_sfgetstring";
+	"sfsetstring"             ,"sci_sfsetstring";
+	"sfsetbroadcastinfo"      ,"sci_sfsetbroadcastinfo";
+	"sfgetbroadcastinfo"      ,"sci_sfgetbroadcastinfo";
+	"sfwrite"                 ,"sci_sfwrite";
+	"sfsupportedformat"       ,"sci_sfsupportedformat"];
 
 functions_files = ["sci_sfversion.c", ..
                    "sci_sfread.c", ..
                    "sci_sfwrite.c", ..
                    "sci_sfgetstring.c', ..
                    "sci_sfsetstring.c', ..
+                   "sci_sfgetbroadcastinfo.c', ..
+                   "sci_sfsetbroadcastinfo.c', ..
                    "sci_sfsupportedformat.c"];
 
 dynlibname      = "../../thirdparty/lib/libsndfile-1";
