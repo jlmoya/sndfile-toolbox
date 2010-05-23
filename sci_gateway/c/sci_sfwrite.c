@@ -220,7 +220,7 @@ int sci_sfwrite(char *fname)
 		return 0;
 	} 
 
-	sfinfo.samplerate = samplerate;
+	sfinfo.samplerate = (int)samplerate;
 	if (sfinfo.samplerate < 1)
 	{
 		if (pStVarOne) { free(pStVarOne); pStVarOne = NULL;}

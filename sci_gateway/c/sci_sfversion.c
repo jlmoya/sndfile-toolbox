@@ -7,6 +7,7 @@
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
+/* ==================================================================== */
 #ifdef _MSC_VER
 #define strdup _strdup
 #endif

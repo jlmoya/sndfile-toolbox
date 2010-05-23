@@ -47,4 +47,42 @@ if fmt <> 'wav-int16' then pause,end
 sfwrite(filename_dst,data,samplerate,fmt);
 if ~isfile(filename_dst) then pause,end
 // ====================================================================
+filename_dst = pathconvert(TMPDIR + "/sfsetgetstring.wav",%F);
+ref_samplerate = 44100;
+ref_fmt = 'wav-int16';
+ref_data = [(1:10) * 0.1 ; (1:10) * -0.001]';
+sfwrite(filename_dst, ref_data, ref_samplerate, ref_fmt);
+if ~isfile(filename_dst) then pause, end
+
+REF_TITLE = "sndfile test title";
+if ~sfsetstring(filename_dst, "title", REF_TITLE) then pause, end;
+
+REF_COPYRIGHT = "sndfile test copyright";
+if ~sfsetstring(filename_dst, "copyright", REF_COPYRIGHT) then pause, end;
+
+REF_SOFTWARE = "sndfile test software";
+if ~sfsetstring(filename_dst, "software", REF_SOFTWARE) then pause, end;
+
+REF_ARTIST = "sndfile test artist";
+if ~sfsetstring(filename_dst, "artist", REF_ARTIST) then pause, end;
+
+REF_COMMENT = "sndfile test comment";
+if ~sfsetstring(filename_dst, "comment", REF_COMMENT) then pause, end;
+
+REF_DATE = "sndfile test date";
+if ~sfsetstring(filename_dst, "date", REF_DATE) then pause, end;
+
+REF_ALBUM = "sndfile test album";
+if ~sfsetstring(filename_dst, "album", REF_ALBUM) then pause, end;
+
+REF_LICENSE = "sndfile test license";
+if ~sfsetstring(filename_dst, "license", REF_LICENSE) then pause, end;
+
+if sfgetstring(filename_dst, "title") <> REF_TITLE then pause, end;
+if sfgetstring(filename_dst, "copyright") <> REF_COPYRIGHT then pause, end;
+if sfgetstring(filename_dst, "software") <> REF_SOFTWARE + ' (' + sfversion() + ')' then pause, end;
+if sfgetstring(filename_dst, "artist") <> REF_ARTIST then pause, end;
+if sfgetstring(filename_dst, "comment") <> REF_COMMENT then pause, end;
+if sfgetstring(filename_dst, "date") <> REF_DATE then pause, end;
+// ====================================================================
 

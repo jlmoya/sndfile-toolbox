@@ -2,6 +2,7 @@ cleaner.sce
 loader.sce
 *.bak
 *.sfk
+*.ilk
 macros/*.bin
 macros/lib
 macros/names

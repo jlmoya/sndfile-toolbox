@@ -112,7 +112,7 @@ int sci_sfread(char *fname)
 			{
 				int ch = 0;
 				readcount = (int)sf_readf_double (file, buffer, BUFFER_FRAMES); 
-				if (total + readcount > (int)sfinfo.frames) readcount = (int)sfinfo.frames - total ; 
+				if (total + readcount > (int)sfinfo.frames) readcount = (int)(sfinfo.frames - total) ; 
 
 				for (ch = 0 ; ch < sfinfo.channels ; ch++)
 				{	
