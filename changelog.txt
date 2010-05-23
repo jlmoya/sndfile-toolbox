@@ -1,5 +1,9 @@
 changelog of the sndfile_toolbox
 
+sndfile_toolbox (0.4) (24/09/10)
+    * add sfgetstring and sfsetstring to manage metadata in sound files. 
+    * update builder (multi-platform).
+
 sndfile_toolbox (0.3) (05/09/10)
     * update to support libsndfile-1.0.21
     * bug 35 fixed - sfwrite() did not work with multi-channels source.

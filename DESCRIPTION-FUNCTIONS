@@ -3,3 +3,5 @@ sfwrite - write a sound file
 sfversion - get soundfile library version
 sfsupportedformat - get simple supported format
 sfgettlbxpath - get soundfile toolbox path
+sfgetstring - get string (metadata) in sound file
+sfgetstring - set string (metadata) in sound file
