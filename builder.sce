@@ -3,6 +3,8 @@
 // ====================================================================
 mode(-1);
 lines(0);
+
+setenv("__USE_DEPRECATED_STACK_FUNCTIONS__", "YES");
 try
  v = getversion("scilab");
 catch
