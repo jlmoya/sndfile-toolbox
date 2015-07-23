@@ -3,11 +3,10 @@
 // ====================================================================
 #include <stdlib.h>
 #include <sndfile.h>
-#include "stack-c.h" 
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
-#include "MALLOC.h"
+#include "sci_malloc.h"
 #include "BOOL.h"
 /* ==================================================================== */
 #define STR_TITLE       "title"
@@ -21,9 +20,9 @@
 /* ==================================================================== */
 static int strTypeToInt(char *strType);
 static BOOL isTypeSupported(char *strType);
-static char *getStringFromRhs(char *fname,int RhsPosition, int *iError);
+static char *getStringFromRhs(char *fname, void* pvApiCtx, int RhsPosition, int *iError);
 /* ==================================================================== */
-int sci_sfsetstring(char *fname)
+int sci_sfsetstring(char *fname, void* pvApiCtx)
 {
 	char *filename = NULL;
 	char *strType = NULL;
@@ -37,10 +36,10 @@ int sci_sfsetstring(char *fname)
 	CheckRhs(3, 3);
 	CheckLhs(0, 1);
 
-	filename = getStringFromRhs(fname, 1, &iError);
+	filename = getStringFromRhs(fname, pvApiCtx, 1, &iError);
 	if (iError) return iError;
 
-	strType = getStringFromRhs(fname, 2, &iError);
+	strType = getStringFromRhs(fname, pvApiCtx, 2, &iError);
 	if (iError) 
 	{
 		if (filename)
@@ -68,7 +67,7 @@ int sci_sfsetstring(char *fname)
 		return 0;
 	}
 
-	strComment = getStringFromRhs(fname, 3, &iError);
+	strComment = getStringFromRhs(fname, pvApiCtx, 3, &iError);
 	if (iError) 
 	{
 		if (strType)
@@ -163,7 +162,7 @@ static BOOL isTypeSupported(char *strType)
 	return FALSE;
 }
 /* ==================================================================== */
-static char *getStringFromRhs(char *fname, int RhsPosition, int *iError)
+static char *getStringFromRhs(char *fname, void* pvApiCtx, int RhsPosition, int *iError)
 {
 	SciErr sciErr;
 

@@ -3,7 +3,6 @@
 // ====================================================================
 #include <stdlib.h>
 #include <sndfile.h>
-#include "stack-c.h" 
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
@@ -20,7 +19,7 @@ static int strtofmtminor(char *minor);
 static int strtofmtmajor(char *major);
 static int strtofmt(char *fmt);
 /* ==================================================================== */
-int sci_sfwrite(char *fname)
+int sci_sfwrite(char *fname, void* pvApiCtx)
 {
 	SciErr strErr;
 
@@ -290,7 +289,7 @@ int sci_sfwrite(char *fname)
 	}
 
 	LhsVar(1) = 0; 
-	C2F(putlhsvar)();
+	PutLhsVar();
 
 	return 0;
 }

@@ -16,8 +16,8 @@ end
 // ====================================================================
 filename_dst = pathconvert(TMPDIR + "/saved_flac_16.flac",%F);
 ref_samplerate = 44100;
-ref_fmt = 'flac-int16';
-ref_data = [(1:10) * 0.1 ; (1:10) * -0.001]';
+ref_fmt = "flac-int16";
+ref_data = [(1:10)*0.1 ; (1:10)*-0.001]';
 sfwrite(filename_dst, ref_data, ref_samplerate, ref_fmt);
 if ~isfile(filename_dst) then pause, end
 [data, samplerate, fmt] = sfread(filename_dst);
@@ -49,8 +49,8 @@ if ~isfile(filename_dst) then pause,end
 // ====================================================================
 filename_dst = pathconvert(TMPDIR + "/sfsetgetstring.wav",%F);
 ref_samplerate = 44100;
-ref_fmt = 'wav-int16';
-ref_data = [(1:10) * 0.1 ; (1:10) * -0.001]';
+ref_fmt = "wav-int16";
+ref_data = [[1:10]*0.1 ; [1:10]*-0.001]';
 sfwrite(filename_dst, ref_data, ref_samplerate, ref_fmt);
 if ~isfile(filename_dst) then pause, end
 

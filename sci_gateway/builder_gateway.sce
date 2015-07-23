@@ -1,11 +1,11 @@
 // ====================================================================
 // Copyright DIGITEO 2009 - Allan CORNET
 // ====================================================================
-sci_gateway_dir = get_absolute_file_path('builder_gateway.sce');
+sci_gateway_dir = get_absolute_file_path("builder_gateway.sce");
 
-tbx_builder_gateway_lang('c', sci_gateway_dir);
+tbx_builder_gateway_lang("c", sci_gateway_dir);
 
-languages = ['c'];
+languages = ["c"];
 
 tbx_build_gateway_loader(languages, sci_gateway_dir);
 tbx_build_gateway_clean(languages, sci_gateway_dir);

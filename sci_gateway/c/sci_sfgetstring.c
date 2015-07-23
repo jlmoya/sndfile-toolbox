@@ -3,7 +3,6 @@
 // ====================================================================
 #include <stdlib.h>
 #include <sndfile.h>
-#include "stack-c.h" 
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
@@ -31,24 +30,24 @@ static char **getValueStrings(char *filename, int *sizeReturned);
 static BOOL isEmptyValueStrings(char **values, int sizeValues);
 static char **freeStrings(char ** strs, int nbStrs);
 /* ==================================================================== */
-static int sci_sfgetstring_one_rhs(char *fname);
-static int sci_sfgetstring_two_rhs(char *fname);
+static int sci_sfgetstring_one_rhs(char *fname, void* _pvCtx);
+static int sci_sfgetstring_two_rhs(char *fname, void* _pvCtx);
 /* ==================================================================== */
 static char *getFilenameFromRhs(char *fname);
 static char *getParameterFromRhs(char *fname);
 /* ==================================================================== */
-int sci_sfgetstring(char *fname)
+int sci_sfgetstring(char *fname, void* pvApiCtx)
 {
 	CheckRhs(1, 2);
 	CheckLhs(1, 2);
 
 	if (Rhs == 2)
 	{
-		return sci_sfgetstring_two_rhs(fname);
+		return sci_sfgetstring_two_rhs(fname, pvApiCtx);
 	}
 	else
 	{
-		return sci_sfgetstring_one_rhs(fname);
+		return sci_sfgetstring_one_rhs(fname, pvApiCtx);
 	}
 	return 0;
 }
@@ -83,7 +82,7 @@ static char * intTypeToStr(int iType)
 	return strdup("");
 }
 /* ==================================================================== */
-static int sci_sfgetstring_one_rhs(char *fname)
+static int sci_sfgetstring_one_rhs(char *fname, void* pvApiCtx)
 {
 	int sizeValues = 0;
 	char *filename = getFilenameFromRhs(fname);
@@ -196,7 +195,7 @@ static int sci_sfgetstring_one_rhs(char *fname)
 	return 0;
 }
 /* ==================================================================== */
-static int sci_sfgetstring_two_rhs(char *fname)
+static int sci_sfgetstring_two_rhs(char *fname, void* pvApiCtx)
 {
 	char *filename = getFilenameFromRhs(fname);
 	char *strType = getParameterFromRhs(fname);
@@ -255,7 +254,6 @@ static int sci_sfgetstring_two_rhs(char *fname)
 		}
 
 		LhsVar(1) = Rhs + 1;
-
 		PutLhsVar();
 	}
 
@@ -277,7 +275,7 @@ static int sci_sfgetstring_two_rhs(char *fname)
 	return 0;
 }
 /* ==================================================================== */
-static char *getFilenameFromRhs(char *fname)
+static char *getFilenameFromRhs(char *fname, void* pvApiCtx)
 {
 	SciErr sciErr;
 
@@ -306,7 +304,7 @@ static char *getFilenameFromRhs(char *fname)
 	return filename;
 }
 /* ==================================================================== */
-static char *getParameterFromRhs(char *fname)
+static char *getParameterFromRhs(char *fname, void* pvApiCtx)
 {
 	SciErr sciErr;
 

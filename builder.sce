@@ -4,13 +4,13 @@
 mode(-1);
 lines(0);
 
-setenv("__USE_DEPRECATED_STACK_FUNCTIONS__", "YES");
+//setenv("__USE_DEPRECATED_STACK_FUNCTIONS__", "YES");
 try
  v = getversion("scilab");
 catch
  error(gettext("Scilab 5.3 or more is required."));  
 end;
-if v(2) < 2 then
+if v(1) < 6 & v(2) < 2 then
  // new API in scilab 5.3
  error(gettext("Scilab 5.3 or more is required."));  
 end

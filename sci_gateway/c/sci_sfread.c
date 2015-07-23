@@ -3,11 +3,10 @@
 // ====================================================================
 #include <stdlib.h>
 #include <sndfile.h>
-#include "stack-c.h" 
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
-#include "MALLOC.h"
+#include "sci_malloc.h"
 /* ==================================================================== */
 #ifdef _MSC_VER
 #define strdup _strdup
@@ -17,7 +16,7 @@
 /* ==================================================================== */
 static char* getFormatFile(int format);
 /* ==================================================================== */
-int sci_sfread(char *fname)
+int sci_sfread(char *fname, void* pvApiCtx)
 {
 	SciErr strErr;
 
@@ -76,7 +75,6 @@ int sci_sfread(char *fname)
 			printError(&strErr, 0);
 			return 0;
 		}	
-
 
 		file = sf_open ((const char*)pStVarOne, SFM_READ, &sfinfo);
 		if (file)
@@ -154,7 +152,7 @@ int sci_sfread(char *fname)
 				fmt = NULL;
 			}
 
-			C2F(putlhsvar)();
+			PutLhsVar();
 
 		}
 		else

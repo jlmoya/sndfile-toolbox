@@ -3,7 +3,6 @@
 // ====================================================================
 #include <stdlib.h>
 #include <sndfile.h>
-#include "stack-c.h" 
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
@@ -14,7 +13,7 @@
 /* ==================================================================== */
 static char* getFormatFile(int format);
 /* ==================================================================== */
-int sci_sfsupportedformat(char *fname)
+int sci_sfsupportedformat(char *fname, void* pvApiCtx)
 {
 	SciErr strErr;
 
@@ -91,7 +90,7 @@ int sci_sfsupportedformat(char *fname)
 			free(output_compressedname); output_compressedname = NULL;
 		}
 
-		C2F(putlhsvar)();
+		PutLhsVar();
 	}
 	else
 	{

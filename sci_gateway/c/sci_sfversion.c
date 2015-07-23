@@ -3,7 +3,6 @@
 // ====================================================================
 #include <stdlib.h>
 #include <sndfile.h>
-#include "stack-c.h" 
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
@@ -12,7 +11,7 @@
 #define strdup _strdup
 #endif
 /* ==================================================================== */
-int sci_sfversion(char *fname)
+int sci_sfversion(char *fname, void* pvApiCtx)
 {
 	SciErr strErr;
 
