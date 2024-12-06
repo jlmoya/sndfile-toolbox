@@ -1,13 +1,21 @@
 // ====================================================================
 // Copyright DIGITEO 2009 - Allan CORNET
+// Copyright DIGITEO 2024 - UTC - Stéphane MOTTELET
 // ====================================================================
 
-if getos() == "Windows" then
-  // to manage long pathname
-  includes_src_c = "-I""" + get_absolute_file_path("builder_gateway_c.sce") + "../../thirdparty/include""";
+
+
+gw_path = get_absolute_file_path();
+if  getos() == "Windows"
+    ARCH = getenv("PROCESSOR_ARCHITECTURE");        
 else
-  includes_src_c = "-I" + get_absolute_file_path("builder_gateway_c.sce") + "../../thirdparty/include";
+    ARCH = unix_g("uname -m");
 end
+
+THIRDPARTY=fullpath(fullfile(gw_path,"..","..","thirdparty",getos(),ARCH));
+LIBSNDFILE_INCLUDE = fullfile(THIRDPARTY,"include");
+LIBSNDFILE_LIB = fullfile(THIRDPARTY,"lib");
+inter_cflags = ilib_include_flag(LIBSNDFILE_INCLUDE); 
 
 WITHOUT_AUTO_PUTLHSVAR = %t;
 
@@ -30,39 +38,17 @@ functions_files = ["sci_sfversion.c", ..
                    "sci_sfsetbroadcastinfo.c", ..
                    "sci_sfsupportedformat.c"];
 
-dynlibname      = "../../thirdparty/lib/libsndfile-1";
-if fileinfo( get_absolute_file_path("builder_gateway_c.sce") + dynlibname ) == [] then
-  if getos() == "Windows" then
-    if win64() then 
-      dynlibname = "../../thirdparty/win64/libsndfile-1";
-    else
-      dynlibname = "../../thirdparty/win32/libsndfile-1";
-    end
-  else
-    if getos() == "Darwin" then
-      dynlibname = "../../thirdparty/macosx/libsndfile-1";
-    else
-      if getos() == "Linux" then
-        [v, opts] = getversion();
-        is32Bit = (find(opts, "x86") <> []);
-        clear v; clear opts;
-        if is32Bit then
-          dynlibname = "../../thirdparty/linux32/libsndfile-1";
-        else
-          dynlibname = "../../thirdparty/linux64/libsndfile-1";        
-        end
-      end
-    end
-  end
-end
+libs = fullfile("..","..","thirdparty",getos(),ARCH,"lib",...
+["libogg"
+"libvorbisenc"
+"libFLAC"
+"libopus"
+"libmpg123"
+"libmp3lame"
+"libvorbis"
+"libsndfile"
+]);
 
 tbx_build_gateway("sndfile_c", functions_table, functions_files, ..
                   get_absolute_file_path("builder_gateway_c.sce"), ..
-                  dynlibname, "", includes_src_c);
-
-clear includes_src_c;
-clear WITHOUT_AUTO_PUTLHSVAR;
-clear tbx_build_gateway;
-clear functions_table;
-clear functions_files;
-clear dynlibname;
+                  libs, "", inter_cflags);
