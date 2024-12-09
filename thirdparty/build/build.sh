@@ -32,11 +32,15 @@ cmake --build . --target install  --parallel --config Release
 if [ "$OS" = "Darwin" ]; then
     deps=$(otool -L ${THIRDPARTY}/lib/libsndfile.dylib | grep -e @rpath | grep -v libsndfile | awk -F '[/ ]' '{print $2}')
     for dep in $deps; do
-        cp ${CONDA_PREFIX}/lib/$dep ${THIRDPARTY}/lib/$(echo $dep | awk -F '.' '{print $1}').dylib
+        lib=$(echo $dep | awk -F '.' '{print $1}').dylib
+        cp ${CONDA_PREFIX}/lib/$dep ${THIRDPARTY}/lib/$dep
+        ln -sf $dep ${THIRDPARTY}/lib/$lib
     done
 elif [ "$OS" = "Linux" ]; then
         deps=$(ldd  ${THIRDPARTY}/lib/libsndfile.so | grep "/usr/lib" | awk -F ' ' '{print $1}')
     for dep in $deps; do
+        lib=$(echo $dep | awk -F '.' '{print $1}').so
         cp /usr/lib/x86_64-linux-gnu/$dep ${THIRDPARTY}/lib/$(echo $dep | awk -F '.' '{print $1}').so
+        ln -sf $dep ${THIRDPARTY}/lib/$lib
     done
 fi
