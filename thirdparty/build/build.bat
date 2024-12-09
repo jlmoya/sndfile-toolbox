@@ -18,6 +18,7 @@ cd libsndfile-%LIBSNDFILE_VER%-win64
 robocopy lib %INSTALL_PREFIX%\lib /e
 mkdir %INSTALL_PREFIX%\bin
 copy bin\sndfile.dll %INSTALL_PREFIX%\bin
+copy lib\sndfile.lib %INSTALL_PREFIX%\bin
 robocopy include %INSTALL_PREFIX%\include /e
 cd ..
 
