@@ -42,7 +42,7 @@ int sci_sfwrite(char *fname, void* pvApiCtx)
 	SNDFILE * file = NULL;
 	SF_INFO sfinfo ;
 
-	CheckLhs(1,1); 
+	CheckLhs(0,0); 
 	CheckRhs(2,4); 
 
 	if (Rhs > 3)
