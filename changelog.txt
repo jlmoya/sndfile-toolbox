@@ -1,5 +1,10 @@
 changelog of the sndfile_toolbox
 
+sndfile_toolbox (0.5) (09/12/2024)
+    * scilab 2025 build
+    * thirdparty build/download
+    * update builder (multi-platform).
+
 sndfile_toolbox (0.4) (24/09/10)
     * add sfgetstring and sfsetstring to manage metadata in sound files. 
     * update builder (multi-platform).

@@ -6,7 +6,6 @@
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
-#include "MALLOC.h"
 /* ==================================================================== */
 #define STR_TITLE       "title"
 #define STR_COPYRIGHT   "copyright"
@@ -33,8 +32,8 @@ static char **freeStrings(char ** strs, int nbStrs);
 static int sci_sfgetstring_one_rhs(char *fname, void* _pvCtx);
 static int sci_sfgetstring_two_rhs(char *fname, void* _pvCtx);
 /* ==================================================================== */
-static char *getFilenameFromRhs(char *fname);
-static char *getParameterFromRhs(char *fname);
+static char *getFilenameFromRhs(char *fname, void* _pvCtx);
+static char *getParameterFromRhs(char *fname, void* _pvCtx);
 /* ==================================================================== */
 int sci_sfgetstring(char *fname, void* pvApiCtx)
 {
@@ -85,7 +84,7 @@ static char * intTypeToStr(int iType)
 static int sci_sfgetstring_one_rhs(char *fname, void* pvApiCtx)
 {
 	int sizeValues = 0;
-	char *filename = getFilenameFromRhs(fname);
+	char *filename = getFilenameFromRhs(fname, pvApiCtx);
 	char **values = getValueStrings(filename, &sizeValues);
 
 	if (sizeValues == -1)
@@ -197,8 +196,8 @@ static int sci_sfgetstring_one_rhs(char *fname, void* pvApiCtx)
 /* ==================================================================== */
 static int sci_sfgetstring_two_rhs(char *fname, void* pvApiCtx)
 {
-	char *filename = getFilenameFromRhs(fname);
-	char *strType = getParameterFromRhs(fname);
+	char *filename = getFilenameFromRhs(fname, pvApiCtx);
+	char *strType = getParameterFromRhs(fname, pvApiCtx);
 	int iErrorFile = 0;
 	char *val = getValueString(filename, strTypeToInt(strType), &iErrorFile);
 

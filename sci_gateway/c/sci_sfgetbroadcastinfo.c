@@ -6,7 +6,6 @@
 #include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
-#include "MALLOC.h"
 #include "BOOL.h"
 // ====================================================================
 int sci_sfgetbroadcastinfo(char *fname, void* pvApiCtx)
