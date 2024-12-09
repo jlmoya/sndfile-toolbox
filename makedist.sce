@@ -18,9 +18,9 @@ end
 
 [sci,v]=getversion()
 if getos() <> "Windows" then
-    filename = modulename+"_"+mgetl("VERSION")+".bin."+v(2)+"."+getos()+".tar.gz"
+    filename = modulename+"_"+mgetl("VERSION")+".bin."+getos()+"."+v(2)+"."+strsplit(getversion(),"-")(2)+".tar.gz"
 else
-    filename =  modulename+"_"+mgetl("VERSION")+".bin."+v(2)+"."+getos()+".zip"
+    filename = modulename+"_"+mgetl("VERSION")+".bin."+getos()+"."+v(2)+"."+strsplit(getversion(),"-")(2)+".zip"
 end
 
 // move thirdparty build folder

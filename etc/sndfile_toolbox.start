@@ -1,8 +1,8 @@
 // ====================================================================
 // Allan CORNET - DIGITEO - 2010
+// Stéphane MOTTELET - UTC - 2024
 // ====================================================================
 
-mprintf("Start Sndfile Toolbox\n");
 
 etc_tlbx  = get_absolute_file_path("sndfile_toolbox.start");
 etc_tlbx  = getshortpathname(etc_tlbx);
@@ -15,14 +15,16 @@ if isdef("sndfilelib") then
 	return;
 end
 
+mprintf("Start Sndfile %s: ",mgetl(fullfile(root_tlbx,"VERSION")));
+
 //Load functions library
 // =============================================================================
-mprintf("\tLoad macros\n");
+mprintf("load macros");
 pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
 sndfilelib = lib(pathmacros);
 clear pathmacros;
 // =============================================================================
-mprintf("\tLoad gateways\n");
+mprintf(", gateways");
 verbose_mode = ilib_verbose();
 ilib_verbose(0);
 exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
@@ -32,7 +34,7 @@ clear verbose_mode;
 // Load and add help chapter
 // =============================================================================
 if or(getscilabmode() == ["NW";"STD"]) then
-	mprintf("\tLoad help\n");
+	mprintf(", help");
 	path_addchapter = pathconvert(root_tlbx+"/jar");
 	if ( isdir(path_addchapter) <> [] ) then
 		add_help_chapter("Sndfile Toolbox", path_addchapter, %F);
@@ -43,11 +45,12 @@ end
 // Load demos
 // =============================================================================
 if or(getscilabmode() == ["NW";"STD"]) then
-	mprintf("\tLoad demos\n");
+	mprintf(", demos");
 	pathdemos = pathconvert(root_tlbx+"/demos/sndfile_toolbox.dem.gateway.sce",%F,%T);
 	add_demo("sndfile Toolbox",pathdemos);
 	clear pathdemos add_demo;
 end
+mprintf(".\n");
 // =============================================================================
 clear root_tlbx;
 clear etc_tlbx;
