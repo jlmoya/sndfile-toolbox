@@ -37,10 +37,10 @@ if [ "$OS" = "Darwin" ]; then
         ln -sf $dep ${THIRDPARTY}/lib/$lib
     done
 elif [ "$OS" = "Linux" ]; then
-        deps=$(ldd  ${THIRDPARTY}/lib/libsndfile.so | grep "/usr/lib" | awk -F ' ' '{print $1}')
+    deps=$(ldd  ${THIRDPARTY}/lib/libsndfile.so | grep "/usr/lib" | awk -F ' ' '{print $1}')
     for dep in $deps; do
         lib=$(echo $dep | awk -F '.' '{print $1}').so
-        cp /usr/lib/x86_64-linux-gnu/$dep ${THIRDPARTY}/lib/$(echo $dep | awk -F '.' '{print $1}').so
+        cp /usr/lib/x86_64-linux-gnu/$dep ${THIRDPARTY}/lib/$dep
         ln -sf $dep ${THIRDPARTY}/lib/$lib
     done
 fi
