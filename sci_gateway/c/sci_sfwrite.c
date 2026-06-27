@@ -271,11 +271,15 @@ int sci_sfwrite(char *fname, void* pvApiCtx)
 			if (total + writecount > rows) writecount = rows - total ;
 
 			for (ch = 0 ; ch < sfinfo.channels ; ch++)
-			{	
+			{
 				int k = 0;
 				for (k = 0 ; k < writecount ; k++)
 				{
-					buffer[k * sfinfo.channels + ch] = pdVarTwo[l++] ;
+					/* pdVarTwo is column-major (frames x channels): channel ch starts at
+					   offset ch*rows, this chunk starts at frame `total`. A running index
+					   (the old l++) only works while the whole column fits in one buffer;
+					   for rows > BUFFER_FRAMES it walks into the wrong channel. */
+					buffer[k * sfinfo.channels + ch] = pdVarTwo[ch * rows + total + k] ;
 				}
 			}
 

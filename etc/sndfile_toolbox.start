@@ -27,6 +27,13 @@ clear pathmacros;
 mprintf(", gateways");
 verbose_mode = ilib_verbose();
 ilib_verbose(0);
+// macOS arm64: the gateway resolves libsndfile's sf_* symbols at runtime (Scilab links
+// gateways with a flat namespace), so load Homebrew libsndfile before the gateway. Its
+// codec deps (ogg/vorbis/FLAC/opus/mpg123/lame) are pulled in transitively by absolute
+// /opt/homebrew path — no bundled thirdparty/Darwin tree is needed.
+if getos() == "Darwin" then
+	link("/opt/homebrew/opt/libsndfile/lib/libsndfile.dylib");
+end
 exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
 ilib_verbose(verbose_mode);
 clear verbose_mode;

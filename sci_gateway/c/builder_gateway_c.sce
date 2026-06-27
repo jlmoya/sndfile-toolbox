@@ -13,6 +13,12 @@ end
 THIRDPARTY=fullpath(fullfile(gw_path,"..","..","thirdparty",getos(),ARCH));
 LIBSNDFILE_INCLUDE = fullfile(THIRDPARTY,"include");
 LIBSNDFILE_LIB = fullfile(THIRDPARTY,"lib");
+if getos() == "Darwin" then
+    // macOS arm64: use Homebrew libsndfile instead of a bundled thirdparty tree.
+    // Homebrew's libsndfile.dylib already links its codecs (ogg/vorbis/FLAC/opus/
+    // mpg123/lame) by absolute /opt/homebrew path, so they resolve transitively.
+    LIBSNDFILE_INCLUDE = "/opt/homebrew/opt/libsndfile/include";
+end
 inter_cflags = ilib_include_flag(LIBSNDFILE_INCLUDE);
 
 WITHOUT_AUTO_PUTLHSVAR = %t;
@@ -37,7 +43,10 @@ functions_files = ["sci_sfversion.c", ..
                    "sci_sfsupportedformat.c"];
 
 
-if getos() <> "Windows"
+if getos() == "Darwin" then
+    // Link only Homebrew libsndfile; it pulls the codec chain in transitively.
+    libs = "/opt/homebrew/opt/libsndfile/lib/libsndfile";
+elseif getos() <> "Windows"
     libs = ["libogg"
     "libvorbisenc"
     "libFLAC"

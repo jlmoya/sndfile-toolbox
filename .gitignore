@@ -8,8 +8,13 @@ macros/lib
 macros/names
 *.lib
 *.so
+*.dylib
 *.dll
 *.exp
+unloader.sce
+sci_gateway/c/libsndfile_c.cpp
+sci_gateway/c/libsndfile_c.h
+sci_gateway/c/libsndfile_c.hxx
 jar/
 help/en_US/master_help.xml
 help/en_US/scilab_en_US_help/
