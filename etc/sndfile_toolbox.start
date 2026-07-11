@@ -43,7 +43,7 @@ clear verbose_mode;
 if or(getscilabmode() == ["NW";"STD"]) then
 	mprintf(", help");
 	path_addchapter = pathconvert(root_tlbx+"/jar");
-	if ( isdir(path_addchapter) <> [] ) then
+	if isdir(path_addchapter) then
 		add_help_chapter("Sndfile Toolbox", path_addchapter, %F);
 		clear add_help_chapter;
 		clear path_addchapter;
